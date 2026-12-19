@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FakeMail/FakeMail.csproj" />
+  <Project Path="FakeMail.Tests/FakeMail.Tests.csproj" />
+</Solution>

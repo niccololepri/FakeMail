@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>FakeMail</RootNamespace>
+    <Description>A local mail service for testing: named addresses, each with an inbox and an outbox folder, and a Send that moves folders between them. No server, no network.</Description>
+    <Authors>niccololepri</Authors>
+    <PackageId>FakeMail</PackageId>
+    <PackageTags>mail;testing;folders;local;fake</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/niccololepri/FakeMail</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+</Project>
