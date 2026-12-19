@@ -1,0 +1,29 @@
+name: Release
+# Publishes to nuget.org when a tag like v0.1.0-alpha is pushed (Trusted Publishing: no API key stored).
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write   # lets nuget.org check this workflow's identity
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test FakeMail.slnx --nologo -v q
+      - run: dotnet pack FakeMail/FakeMail.csproj -c Release -o out --nologo -v q
+      - name: The tag must name the version that was packed
+        run: |
+          file=$(ls out/FakeMail.*.nupkg)
+          version=${file#out/FakeMail.}; version=${version%.nupkg}
+          [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME but the package is $version"; exit 1; }
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+      - run: dotnet nuget push out/*.nupkg --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
